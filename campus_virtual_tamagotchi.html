@@ -1,0 +1,1791 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --uni-navy: #1a2744;
+    --uni-teal: #1D9E75;
+    --uni-teal-light: #E1F5EE;
+    --uni-gold: #EF9F27;
+    --uni-gold-light: #FAEEDA;
+    --uni-purple: #534AB7;
+    --uni-purple-light: #EEEDFE;
+    --radius: 12px;
+    --font: 'Nunito', sans-serif;
+    --mono: 'Space Mono', monospace;
+  }
+
+  body { font-family: var(--font); background: var(--color-background-tertiary, #f5f4f0); }
+
+  .campus-wrap {
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* TOP NAV */
+  .top-nav {
+    background: var(--uni-navy);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    height: 52px;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  .nav-logo {
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 1px;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    margin-left: 12px;
+  }
+
+  .nav-link {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+
+  .nav-link:hover, .nav-link.active {
+    background: rgba(255,255,255,0.12);
+    color: white;
+  }
+
+  .nav-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-bell {
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    position: relative;
+    font-size: 15px;
+  }
+
+  .nav-badge {
+    position: absolute;
+    top: -2px; right: -2px;
+    background: #E24B4A;
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .nav-avatar {
+    width: 32px; height: 32px;
+    background: var(--uni-teal);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+  }
+
+  /* MAIN LAYOUT */
+  .main-layout {
+    display: flex;
+    min-height: calc(600px - 52px);
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    background: var(--color-background-primary, white);
+    border-right: 0.5px solid var(--color-border-tertiary);
+    overflow-y: auto;
+    max-height: 548px;
+  }
+
+  .sidebar-section {
+    padding: 10px 0;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .sidebar-section-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    padding: 4px 16px 8px;
+  }
+
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    font-size: 12.5px;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: background 0.12s;
+  }
+
+  .sidebar-item:hover {
+    background: var(--color-background-secondary);
+    color: var(--color-text-primary);
+  }
+
+  .sidebar-item.active {
+    background: var(--uni-teal-light);
+    color: var(--uni-teal);
+    border-left-color: var(--uni-teal);
+    font-weight: 600;
+  }
+
+  .sidebar-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--uni-teal);
+    flex-shrink: 0;
+  }
+
+  .sidebar-dot.pending { background: #E24B4A; }
+  .sidebar-dot.empty { background: transparent; border: 1.5px solid var(--color-border-tertiary); }
+
+  /* CONTENT AREA */
+  .content-area {
+    flex: 1;
+    overflow-y: auto;
+    max-height: 548px;
+    padding: 24px;
+    background: var(--color-background-tertiary, #f5f4f0);
+  }
+
+  /* PAGE VIEWS */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* PERSONAL AREA */
+  .personal-header {
+    margin-bottom: 20px;
+  }
+
+  .personal-header h1 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--color-text-primary);
+    margin-bottom: 2px;
+  }
+
+  .personal-header .greet {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+  }
+
+  .timeline-card {
+    background: var(--color-background-primary, white);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .timeline-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: 12px;
+  }
+
+  .timeline-filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .filter-pill {
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 0.5px solid var(--color-border-secondary);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    background: var(--color-background-secondary);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .filter-pill span.arrow { font-size: 10px; }
+
+  .empty-timeline {
+    text-align: center;
+    padding: 32px 0;
+    color: var(--color-text-tertiary);
+    font-size: 13px;
+  }
+
+  .empty-timeline .icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+    opacity: 0.4;
+  }
+
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .course-card {
+    background: var(--color-background-primary, white);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow 0.15s;
+  }
+
+  .course-card:hover { border-color: var(--color-border-secondary); }
+
+  .course-thumb {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+  }
+
+  .course-thumb.c1 { background: #1a2744; }
+  .course-thumb.c2 { background: #1D9E75; }
+  .course-thumb.c3 { background: #534AB7; }
+
+  .course-info {
+    padding: 10px 12px;
+  }
+
+  .course-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    line-height: 1.4;
+    margin-bottom: 2px;
+  }
+
+  .course-sub {
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+  }
+
+  /* ACTIVITIES PAGE */
+  .activities-header {
+    margin-bottom: 20px;
+  }
+
+  .activities-header h1 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--color-text-primary);
+    margin-bottom: 4px;
+  }
+
+  .activities-header p {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+  }
+
+  .activity-section {
+    background: var(--color-background-primary, white);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .activity-section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    cursor: pointer;
+    background: var(--color-background-primary, white);
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .activity-section-icon {
+    font-size: 16px;
+  }
+
+  .activity-section-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+  }
+
+  .chevron { font-size: 12px; color: var(--color-text-tertiary); margin-left: auto; }
+
+  .tasks-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .tasks-table th {
+    text-align: left;
+    padding: 10px 18px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--color-text-secondary);
+    background: var(--color-background-secondary);
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .tasks-table td {
+    padding: 11px 18px;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    color: var(--color-text-primary);
+    vertical-align: middle;
+  }
+
+  .tasks-table tr:last-child td { border-bottom: none; }
+
+  .task-link {
+    color: var(--uni-teal);
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 13px;
+  }
+
+  .task-sublabel {
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+    margin-top: 2px;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .status-badge.pending {
+    background: #FCEBEB;
+    color: #A32D2D;
+  }
+
+  .status-badge.overdue {
+    background: #FAEEDA;
+    color: #854F0B;
+  }
+
+  /* ASSIGNMENT PAGE */
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--uni-teal);
+    margin-bottom: 16px;
+  }
+
+  .breadcrumb span { color: var(--color-text-tertiary); }
+
+  .assignment-card {
+    background: var(--color-background-primary, white);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .assignment-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .assignment-icon {
+    width: 40px; height: 40px;
+    background: #FAEEDA;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .assignment-title h1 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--color-text-primary);
+  }
+
+  .assignment-meta {
+    background: var(--color-background-secondary);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+  }
+
+  .meta-row {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    margin-bottom: 4px;
+  }
+
+  .meta-row strong { color: var(--color-text-primary); }
+  .meta-row:last-child { margin-bottom: 0; }
+
+  .assignment-body p {
+    font-size: 13.5px;
+    color: var(--color-text-secondary);
+    margin-bottom: 10px;
+    line-height: 1.65;
+  }
+
+  .btn-primary {
+    background: var(--uni-teal);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--font);
+    margin-top: 8px;
+    transition: opacity 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.9; }
+
+  .delivery-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+
+  .delivery-table td {
+    padding: 11px 16px;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    vertical-align: middle;
+  }
+
+  .delivery-table tr:last-child td { border-bottom: none; }
+
+  .delivery-table td:first-child {
+    font-weight: 700;
+    color: var(--color-text-secondary);
+    width: 180px;
+    font-size: 12.5px;
+  }
+
+  .overdue-text {
+    color: #A32D2D;
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  .comment-link {
+    color: var(--uni-teal);
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  /* CHAT BUTTON */
+  .chat-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 54px;
+    height: 54px;
+    background: var(--uni-navy);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    transition: transform 0.2s;
+    border: 2.5px solid var(--uni-teal);
+  }
+
+  .chat-btn:hover { transform: scale(1.08); }
+
+  .chat-btn-pet {
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .chat-btn-badge {
+    position: absolute;
+    top: -3px; right: -3px;
+    background: var(--uni-gold);
+    color: #4A2800;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 10px;
+    font-family: var(--mono);
+  }
+
+  /* CHAT PANEL */
+  .chat-panel {
+    position: fixed;
+    bottom: 86px;
+    right: 20px;
+    width: 340px;
+    background: var(--color-background-primary, white);
+    border: 0.5px solid var(--color-border-secondary);
+    border-radius: 16px;
+    z-index: 99;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    max-height: 520px;
+  }
+
+  .chat-panel.open { display: flex; }
+
+  /* CHAT HEADER */
+  .chat-header {
+    background: var(--uni-navy);
+    color: white;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .chat-header-avatar {
+    width: 36px; height: 36px;
+    background: var(--uni-teal);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .chat-header-level {
+    position: absolute;
+    bottom: -3px; right: -3px;
+    background: var(--uni-gold);
+    color: #2C1A00;
+    font-size: 8px;
+    font-weight: 800;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono);
+  }
+
+  .chat-header-info { flex: 1; }
+
+  .chat-header-name {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .chat-header-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .xp-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .xp-bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .xp-fill {
+    height: 100%;
+    background: var(--uni-gold);
+    border-radius: 2px;
+    transition: width 0.5s;
+  }
+
+  .xp-text {
+    font-size: 10px;
+    color: rgba(255,255,255,0.7);
+    font-family: var(--mono);
+    white-space: nowrap;
+  }
+
+  .chat-header-btns {
+    display: flex;
+    gap: 4px;
+  }
+
+  .chat-hbtn {
+    width: 26px; height: 26px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+    transition: background 0.12s;
+  }
+  .chat-hbtn:hover { background: rgba(255,255,255,0.22); }
+
+  /* CHAT TABS */
+  .chat-tabs {
+    display: flex;
+    background: var(--color-background-secondary);
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    flex-shrink: 0;
+  }
+
+  .chat-tab {
+    flex: 1;
+    padding: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    color: var(--color-text-secondary);
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+  }
+
+  .chat-tab.active {
+    color: var(--uni-teal);
+    border-bottom-color: var(--uni-teal);
+    background: var(--color-background-primary, white);
+  }
+
+  /* CHAT VIEWS */
+  .chat-view { display: none; flex-direction: column; flex: 1; overflow: hidden; }
+  .chat-view.active { display: flex; }
+
+  /* CHAT MESSAGES */
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 180px;
+    max-height: 240px;
+  }
+
+  .msg {
+    display: flex;
+    gap: 7px;
+    align-items: flex-end;
+  }
+
+  .msg.user { flex-direction: row-reverse; }
+
+  .msg-avatar {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--uni-teal);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .msg-avatar.user-av {
+    background: var(--uni-purple);
+    font-size: 10px;
+    font-weight: 700;
+    color: white;
+  }
+
+  .msg-bubble {
+    max-width: 210px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--color-text-primary);
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .msg.user .msg-bubble {
+    background: var(--uni-teal);
+    color: white;
+    border-color: transparent;
+  }
+
+  .msg-time {
+    font-size: 10px;
+    color: var(--color-text-tertiary);
+    margin-top: 2px;
+    text-align: right;
+  }
+
+  .msg.user .msg-time { text-align: left; }
+
+  .typing-dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--color-text-tertiary);
+    border-radius: 50%;
+    animation: bounce 1.2s infinite;
+    margin: 0 1px;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-5px); }
+  }
+
+  /* CHAT QUICK ACTIONS */
+  .chat-quick {
+    padding: 8px 12px 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    border-top: 0.5px solid var(--color-border-tertiary);
+    flex-shrink: 0;
+  }
+
+  .quick-chip {
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 20px;
+    border: 0.5px solid var(--color-border-secondary);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    background: var(--color-background-secondary);
+    transition: all 0.12s;
+    white-space: nowrap;
+  }
+
+  .quick-chip:hover {
+    background: var(--uni-teal-light);
+    color: var(--uni-teal);
+    border-color: var(--uni-teal);
+  }
+
+  /* CHAT INPUT */
+  .chat-input-row {
+    display: flex;
+    gap: 6px;
+    padding: 8px 12px 12px;
+    flex-shrink: 0;
+    border-top: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .chat-input {
+    flex: 1;
+    border: 0.5px solid var(--color-border-secondary);
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-family: var(--font);
+    background: var(--color-background-secondary);
+    color: var(--color-text-primary);
+    outline: none;
+    resize: none;
+  }
+
+  .chat-input:focus { border-color: var(--uni-teal); }
+
+  .chat-send {
+    width: 34px; height: 34px;
+    background: var(--uni-teal);
+    border: none;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    color: white;
+    font-size: 14px;
+    flex-shrink: 0;
+    transition: opacity 0.15s;
+    align-self: flex-end;
+  }
+  .chat-send:hover { opacity: 0.85; }
+
+  /* PET PANEL */
+  .pet-panel {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .pet-stage {
+    width: 100%;
+    height: 120px;
+    background: linear-gradient(135deg, var(--uni-teal-light), var(--uni-purple-light));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pet-emoji {
+    font-size: 56px;
+    animation: petFloat 3s ease-in-out infinite;
+  }
+
+  @keyframes petFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .pet-level-badge {
+    position: absolute;
+    top: 8px; left: 8px;
+    background: var(--uni-navy);
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-family: var(--mono);
+  }
+
+  .pet-mood {
+    position: absolute;
+    bottom: 8px; right: 8px;
+    font-size: 11px;
+    color: var(--uni-teal);
+    font-weight: 700;
+  }
+
+  .stat-bars {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .stat-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+  }
+
+  .stat-label {
+    width: 70px;
+    color: var(--color-text-secondary);
+    font-weight: 600;
+    font-size: 11px;
+  }
+
+  .stat-bar-bg {
+    flex: 1;
+    height: 6px;
+    background: var(--color-background-secondary);
+    border-radius: 3px;
+    overflow: hidden;
+    border: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .stat-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.6s;
+  }
+
+  .stat-bar-fill.xp { background: var(--uni-gold); }
+  .stat-bar-fill.hp { background: #1D9E75; }
+  .stat-bar-fill.mood { background: #534AB7; }
+
+  .stat-val {
+    font-size: 10px;
+    font-family: var(--mono);
+    color: var(--color-text-tertiary);
+    width: 40px;
+    text-align: right;
+  }
+
+  /* LOGROS */
+  .logros-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .logro-card {
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 8px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .logro-icon { font-size: 16px; }
+
+  .logro-info { flex: 1; min-width: 0; }
+
+  .logro-name {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .logro-xp {
+    font-size: 10px;
+    color: var(--uni-gold);
+    font-weight: 700;
+    font-family: var(--mono);
+  }
+
+  /* SHOP VIEW */
+  .shop-view {
+    padding: 14px;
+  }
+
+  .shop-coins {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--uni-gold-light);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #4A2800;
+  }
+
+  .shop-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 7px;
+  }
+
+  .shop-item {
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 10px;
+    padding: 10px 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+
+  .shop-item:hover { border-color: var(--uni-teal); }
+  .shop-item.equipped { border-color: var(--uni-teal); background: var(--uni-teal-light); }
+
+  .shop-item-emoji { font-size: 22px; margin-bottom: 4px; }
+  .shop-item-name { font-size: 10px; font-weight: 600; color: var(--color-text-secondary); margin-bottom: 4px; }
+  .shop-item-price {
+    font-size: 10px;
+    font-weight: 700;
+    color: #854F0B;
+    font-family: var(--mono);
+    background: var(--uni-gold-light);
+    border-radius: 4px;
+    padding: 1px 5px;
+    display: inline-block;
+  }
+  .shop-item-price.owned { background: var(--uni-teal-light); color: var(--uni-teal); }
+
+  /* PET SELECT MODAL */
+  .pet-select {
+    padding: 16px;
+    text-align: center;
+  }
+
+  .pet-select h3 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--color-text-primary);
+    margin-bottom: 4px;
+  }
+
+  .pet-select p {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    margin-bottom: 14px;
+  }
+
+  .pet-options {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .pet-option {
+    flex: 1;
+    padding: 16px 10px;
+    border: 2px solid var(--color-border-tertiary);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: var(--color-background-secondary);
+  }
+
+  .pet-option:hover {
+    border-color: var(--uni-teal);
+    background: var(--uni-teal-light);
+  }
+
+  .pet-option.selected {
+    border-color: var(--uni-teal);
+    background: var(--uni-teal-light);
+  }
+
+  .pet-option-emoji { font-size: 36px; margin-bottom: 6px; }
+  .pet-option-name { font-size: 13px; font-weight: 700; color: var(--color-text-primary); }
+  .pet-option-desc { font-size: 11px; color: var(--color-text-secondary); margin-top: 2px; }
+
+  .choose-btn {
+    margin-top: 14px;
+    width: 100%;
+    padding: 10px;
+    background: var(--uni-teal);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: var(--font);
+    cursor: pointer;
+  }
+
+  /* XP TOAST */
+  .xp-toast {
+    position: fixed;
+    bottom: 150px;
+    right: 20px;
+    background: var(--uni-navy);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: var(--mono);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    animation: toastIn 0.3s ease;
+  }
+
+  @keyframes toastIn {
+    from { transform: translateY(10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+</style>
+
+<div class="campus-wrap">
+
+  <nav class="top-nav">
+    <div class="nav-logo">UNPSJB</div>
+    <div class="nav-links">
+      <div class="nav-link" onclick="showPage('personal')">Página principal</div>
+      <div class="nav-link active" onclick="showPage('personal')">Área personal</div>
+      <div class="nav-link" onclick="showPage('activities')">Mis cursos</div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-bell">
+        🔔
+        <div class="nav-badge">1</div>
+      </div>
+      <div class="nav-avatar">JD</div>
+    </div>
+  </nav>
+
+  <div class="main-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Presentación</div>
+        <div class="sidebar-item"><div class="sidebar-dot"></div>Docentes / Profesora</div>
+        <div class="sidebar-item"><div class="sidebar-dot"></div>Avisos</div>
+        <div class="sidebar-item"><div class="sidebar-dot empty"></div>Bibliografía</div>
+        <div class="sidebar-item"><div class="sidebar-dot empty"></div>Enlace Whatsapp</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Material</div>
+        <div class="sidebar-item"><div class="sidebar-dot"></div>Material básico</div>
+        <div class="sidebar-item"><div class="sidebar-dot"></div>Ejemplos</div>
+        <div class="sidebar-item"><div class="sidebar-dot"></div>Resolución prácticos</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Espacio de Práctica</div>
+        <div class="sidebar-item active" onclick="showPage('assignment')"><div class="sidebar-dot pending"></div>Entrega TP1 por grupo</div>
+        <div class="sidebar-item" onclick="showPage('activities')"><div class="sidebar-dot pending"></div>Entrega Tp2 por grupo</div>
+        <div class="sidebar-item"><div class="sidebar-dot"></div>Foro consultas</div>
+        <div class="sidebar-item"><div class="sidebar-dot"></div>Práctico 1</div>
+        <div class="sidebar-item"><div class="sidebar-dot"></div>Práctico 2</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Espacio de Teoría</div>
+        <div class="sidebar-item"><div class="sidebar-dot"></div>Foro consultas teóricas</div>
+        <div class="sidebar-item"><div class="sidebar-dot"></div>Clase 1</div>
+        <div class="sidebar-item"><div class="sidebar-dot"></div>Punteros de índice</div>
+        <div class="sidebar-item"><div class="sidebar-dot empty"></div>Clase 18 - Hashing</div>
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="content-area">
+
+      <!-- PERSONAL PAGE -->
+      <div class="page active" id="page-personal">
+        <div class="personal-header">
+          <div style="font-size:13px;color:var(--color-text-tertiary);margin-bottom:6px;">Área personal</div>
+          <div class="greet">¡Hola, Judith! 👋</div>
+        </div>
+
+        <div class="timeline-card">
+          <div class="timeline-title">Línea de tiempo</div>
+          <div class="timeline-filters">
+            <div class="filter-pill">Próximos 7 días <span class="arrow">▾</span></div>
+            <div class="filter-pill">Ordenar por fecha <span class="arrow">▾</span></div>
+            <input type="text" placeholder="Buscar por tipo o nombre de actividad" style="flex:1;border:0.5px solid var(--color-border-secondary);border-radius:20px;padding:5px 14px;font-size:12px;font-family:var(--font);background:var(--color-background-secondary);color:var(--color-text-primary);" />
+          </div>
+          <div class="empty-timeline">
+            <div class="icon">📋</div>
+            No hay actividades que requieran acciones
+          </div>
+        </div>
+
+        <div class="timeline-card">
+          <div class="timeline-title">Cursos a los que se ha accedido recientemente</div>
+          <div class="courses-grid">
+            <div class="course-card" onclick="showPage('activities')">
+              <div class="course-thumb c1">⚙️</div>
+              <div class="course-info">
+                <div class="course-name">Algorítmica y programación II</div>
+                <div class="course-sub">Sede Comodoro Rivadavia</div>
+              </div>
+            </div>
+            <div class="course-card">
+              <div class="course-thumb c2">💬</div>
+              <div class="course-info">
+                <div class="course-name">Estrategias comunicacionales</div>
+                <div class="course-sub">Sede Comodoro Rivadavia</div>
+              </div>
+            </div>
+            <div class="course-card">
+              <div class="course-thumb c3">🗄️</div>
+              <div class="course-info">
+                <div class="course-name">Bases de datos I</div>
+                <div class="course-sub">Sede Comodoro Rivadavia</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIVITIES PAGE -->
+      <div class="page" id="page-activities">
+        <div class="activities-header">
+          <div style="font-size:18px;font-weight:800;color:var(--color-text-primary);margin-bottom:2px;">Algorítmica y programación II</div>
+          <div style="display:flex;gap:16px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:20px;margin-top:10px;">
+            <div style="padding:8px 4px;font-size:13px;font-weight:600;color:var(--color-text-secondary);cursor:pointer;">Curso</div>
+            <div style="padding:8px 4px;font-size:13px;font-weight:600;color:var(--color-text-secondary);cursor:pointer;">Participantes</div>
+            <div style="padding:8px 4px;font-size:13px;font-weight:600;color:var(--color-text-secondary);cursor:pointer;">Calificaciones</div>
+            <div style="padding:8px 4px;font-size:13px;font-weight:700;color:var(--uni-teal);border-bottom:2px solid var(--uni-teal);cursor:pointer;">Actividades</div>
+          </div>
+          <div class="activities-header">
+            <h1>Actividades</h1>
+            <p>Un resumen de todas las actividades de este curso, incluyendo fechas y otra información.</p>
+          </div>
+        </div>
+
+        <div class="activity-section">
+          <div class="activity-section-header">
+            <span>▶</span>
+            <span class="activity-section-icon">💬</span>
+            <span class="activity-section-name">Foros</span>
+            <span class="chevron">›</span>
+          </div>
+        </div>
+
+        <div class="activity-section">
+          <div class="activity-section-header">
+            <span>▶</span>
+            <span class="activity-section-icon">📖</span>
+            <span class="activity-section-name">Glosarios</span>
+            <span class="chevron">›</span>
+          </div>
+        </div>
+
+        <div class="activity-section">
+          <div class="activity-section-header">
+            <span>▶</span>
+            <span class="activity-section-icon">📄</span>
+            <span class="activity-section-name">Recursos</span>
+            <span class="chevron">›</span>
+          </div>
+        </div>
+
+        <div class="activity-section">
+          <div class="activity-section-header" style="border-bottom:0.5px solid var(--color-border-tertiary);">
+            <span>▼</span>
+            <span class="activity-section-icon">📤</span>
+            <span class="activity-section-name">Tareas</span>
+          </div>
+          <table class="tasks-table">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Fecha de entrega</th>
+                <th>Estado de la entrega</th>
+                <th>Calificación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="task-link" onclick="showPage('assignment')">Entrega Ejercicio TP1 por grupo</div>
+                  <div class="task-sublabel">ESPACIO de PRÁCTICA</div>
+                </td>
+                <td style="font-size:13px;color:var(--color-text-secondary);">miércoles, 15 abril, 23:59</td>
+                <td><span class="status-badge pending">✗ No entregado</span></td>
+                <td style="font-size:13px;color:var(--color-text-tertiary);">-</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="task-link">Entrega Ejercicio Tp2 por grupo</div>
+                  <div class="task-sublabel">ESPACIO de PRÁCTICA</div>
+                </td>
+                <td style="font-size:13px;color:var(--color-text-secondary);">miércoles, 22 abril, 23:59</td>
+                <td><span class="status-badge pending">✗ No entregado</span></td>
+                <td style="font-size:13px;color:var(--color-text-tertiary);">-</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ASSIGNMENT PAGE -->
+      <div class="page" id="page-assignment">
+        <div class="breadcrumb">
+          <span style="cursor:pointer;" onclick="showPage('activities')">AyPII</span> /
+          <span style="cursor:pointer;color:var(--uni-teal);">ESPACIO de PRÁCTICA</span> /
+          <span style="color:var(--color-text-secondary);">Entrega Ejercicio TP1 por grupo</span>
+        </div>
+
+        <div class="assignment-card">
+          <div class="assignment-title">
+            <div class="assignment-icon">📤</div>
+            <h1>Entrega Ejercicio TP1 por grupo</h1>
+          </div>
+
+          <div class="assignment-meta">
+            <div class="meta-row"><strong>Apertura:</strong> sábado, 11 de abril de 2026, 00:00</div>
+            <div class="meta-row"><strong>Cierre:</strong> miércoles, 15 de abril de 2026, 23:59</div>
+          </div>
+
+          <div class="assignment-body">
+            <p>Estimados/as</p>
+            <p>A través de esta tarea les solicitamos la entrega del ejercicio 4 del tp1. Etiquetando el mismo <strong>Comision_grupo_Nro_tp1_ejer4</strong></p>
+            <p>Tendrán tiempo hasta el miércoles 15 de abril de 2026 23:59</p>
+            <p>Un cordial saludo</p>
+          </div>
+
+          <button class="btn-primary" onclick="handleEntrega()">Agregar entrega</button>
+        </div>
+
+        <div class="assignment-card">
+          <div style="font-size:17px;font-weight:800;color:var(--color-text-primary);margin-bottom:14px;">Estado de la entrega</div>
+          <table class="delivery-table">
+            <tr>
+              <td>Estado de la entrega</td>
+              <td style="font-size:13px;color:var(--color-text-secondary);">Todavía no se han realizado envíos</td>
+            </tr>
+            <tr>
+              <td>Estado de la calificación</td>
+              <td style="font-size:13px;color:var(--color-text-secondary);">Sin calificar</td>
+            </tr>
+            <tr>
+              <td>Tiempo restante</td>
+              <td class="overdue-text">La Tarea está retrasada por: 9 días 13 horas</td>
+            </tr>
+            <tr>
+              <td>Última modificación</td>
+              <td style="font-size:13px;color:var(--color-text-secondary);">-</td>
+            </tr>
+            <tr>
+              <td>Comentarios de la entrega</td>
+              <td><span class="comment-link">› Comentarios (0)</span></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- CHAT BUTTON -->
+<div class="chat-btn" onclick="toggleChat()" id="chatBtn">
+  <div class="chat-btn-pet" id="btnPetEmoji">🐶</div>
+  <div class="chat-btn-badge" id="btnXpBadge">Nv.2</div>
+</div>
+
+<!-- CHAT PANEL -->
+<div class="chat-panel" id="chatPanel">
+
+  <div class="chat-header">
+    <div class="chat-header-avatar" onclick="switchChatTab('pet')" id="headerAvatar">
+      <span id="headerPetEmoji">🐶</span>
+      <div class="chat-header-level" id="headerLevel">2</div>
+    </div>
+    <div class="chat-header-info">
+      <div class="chat-header-name" id="headerName">Firu — Asistente IA</div>
+      <div style="margin-top:4px;">
+        <div class="xp-bar-wrap">
+          <div class="xp-bar">
+            <div class="xp-fill" id="xpBarFill" style="width:34%;"></div>
+          </div>
+          <div class="xp-text" id="xpText">340/1000 XP</div>
+        </div>
+      </div>
+    </div>
+    <div class="chat-header-btns">
+      <div class="chat-hbtn" onclick="toggleChat()">✕</div>
+    </div>
+  </div>
+
+  <div class="chat-tabs">
+    <div class="chat-tab active" onclick="switchChatTab('chat')" id="tab-chat">💬 Chat</div>
+    <div class="chat-tab" onclick="switchChatTab('pet')" id="tab-pet">🐾 Mi mascota</div>
+    <div class="chat-tab" onclick="switchChatTab('shop')" id="tab-shop">🛍️ Tienda</div>
+  </div>
+
+  <!-- CHAT VIEW -->
+  <div class="chat-view active" id="view-chat">
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg">
+        <div class="msg-avatar">🐶</div>
+        <div>
+          <div class="msg-bubble">¡Hola Judith! Soy Firu, tu asistente del campus. ¿En qué te puedo ayudar hoy? 🐾</div>
+          <div class="msg-time">ahora</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-quick">
+      <div class="quick-chip" onclick="sendQuick('¿Cómo hago para entregar el TP1?')">¿Cómo entrego el TP1?</div>
+      <div class="quick-chip" onclick="sendQuick('¿Cuándo vence el TP2?')">Fechas de entrega</div>
+      <div class="quick-chip" onclick="sendQuick('Ayudame con el ejercicio 4 de punteros')">Ayuda con ejercicio</div>
+      <div class="quick-chip" onclick="sendQuick('¿Cuánto XP tengo?')">Mi progreso</div>
+    </div>
+
+    <div class="chat-input-row">
+      <input class="chat-input" id="chatInput" placeholder="Preguntale algo a Firu..." onkeydown="handleKey(event)" />
+      <button class="chat-send" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+
+  <!-- PET VIEW -->
+  <div class="chat-view" id="view-pet">
+    <div class="pet-panel" id="petPanel">
+
+      <!-- Pet select screen -->
+      <div id="petSelectScreen" class="pet-select" style="display:none;">
+        <h3>Elegí tu compañero de estudio</h3>
+        <p>Te acompañará en todo el campus y crecerá con tus logros</p>
+        <div class="pet-options">
+          <div class="pet-option selected" onclick="selectPet('dog')" id="opt-dog">
+            <div class="pet-option-emoji">🐶</div>
+            <div class="pet-option-name">Perro</div>
+            <div class="pet-option-desc">Leal y entusiasta</div>
+          </div>
+          <div class="pet-option" onclick="selectPet('cat')" id="opt-cat">
+            <div class="pet-option-emoji">🐱</div>
+            <div class="pet-option-name">Gato</div>
+            <div class="pet-option-desc">Curioso e independiente</div>
+          </div>
+        </div>
+        <button class="choose-btn" onclick="confirmPet()">¡Elegir compañero!</button>
+      </div>
+
+      <!-- Pet main screen -->
+      <div id="petMainScreen" style="width:100%;">
+        <div class="pet-stage">
+          <div class="pet-level-badge" id="petLevelBadge">LVL 2</div>
+          <div class="pet-emoji" id="petEmoji">🐶</div>
+          <div class="pet-mood" id="petMood">😊 Feliz</div>
+        </div>
+
+        <div class="stat-bars">
+          <div class="stat-row">
+            <div class="stat-label">XP total</div>
+            <div class="stat-bar-bg">
+              <div class="stat-bar-fill xp" id="statXp" style="width:34%;"></div>
+            </div>
+            <div class="stat-val" id="statXpVal">340</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-label">Vitalidad</div>
+            <div class="stat-bar-bg">
+              <div class="stat-bar-fill hp" id="statHp" style="width:75%;"></div>
+            </div>
+            <div class="stat-val">75%</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-label">Ánimo</div>
+            <div class="stat-bar-bg">
+              <div class="stat-bar-fill mood" id="statMood" style="width:60%;"></div>
+            </div>
+            <div class="stat-val">60%</div>
+          </div>
+        </div>
+
+        <div style="width:100%;border-top:0.5px solid var(--color-border-tertiary);padding-top:10px;margin-top:4px;">
+          <div style="font-size:11px;font-weight:700;color:var(--color-text-secondary);margin-bottom:8px;letter-spacing:0.5px;text-transform:uppercase;">Logros disponibles</div>
+          <div class="logros-grid">
+            <div class="logro-card">
+              <div class="logro-icon">❓</div>
+              <div class="logro-info">
+                <div class="logro-name">Pregunta a la IA</div>
+                <div class="logro-xp">+10 XP</div>
+              </div>
+            </div>
+            <div class="logro-card">
+              <div class="logro-icon">✋</div>
+              <div class="logro-info">
+                <div class="logro-name">Consulta al prof.</div>
+                <div class="logro-xp">+20 XP</div>
+              </div>
+            </div>
+            <div class="logro-card">
+              <div class="logro-icon">📤</div>
+              <div class="logro-info">
+                <div class="logro-name">Entregá una tarea</div>
+                <div class="logro-xp">+50 XP</div>
+              </div>
+            </div>
+            <div class="logro-card">
+              <div class="logro-icon">⭐</div>
+              <div class="logro-info">
+                <div class="logro-name">Buena calificación</div>
+                <div class="logro-xp">+100 XP</div>
+              </div>
+            </div>
+            <div class="logro-card">
+              <div class="logro-icon">⏰</div>
+              <div class="logro-info">
+                <div class="logro-name">Entrega a tiempo</div>
+                <div class="logro-xp">+25 XP</div>
+              </div>
+            </div>
+            <div class="logro-card">
+              <div class="logro-icon">📝</div>
+              <div class="logro-info">
+                <div class="logro-name">Aprobá un examen</div>
+                <div class="logro-xp">+150 XP</div>
+              </div>
+            </div>
+            <div class="logro-card">
+              <div class="logro-icon">✅</div>
+              <div class="logro-info">
+                <div class="logro-name">Todas las tareas</div>
+                <div class="logro-xp">+120 XP</div>
+              </div>
+            </div>
+            <div class="logro-card">
+              <div class="logro-icon">📈</div>
+              <div class="logro-info">
+                <div class="logro-name">Mejorar nota ant.</div>
+                <div class="logro-xp">+80 XP</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="choose-btn" style="margin-top:10px;background:rgba(0,0,0,0.06);color:var(--color-text-secondary);font-size:11px;" onclick="showPetSelect()">Cambiar compañero</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SHOP VIEW -->
+  <div class="chat-view" id="view-shop">
+    <div class="shop-view">
+      <div class="shop-coins">🪙 <span id="shopCoins">340</span> XP disponibles</div>
+      <div style="font-size:11px;font-weight:700;color:var(--color-text-secondary);margin-bottom:8px;letter-spacing:0.5px;text-transform:uppercase;">Cosméticos para tu mascota</div>
+      <div class="shop-grid">
+        <div class="shop-item equipped" onclick="equipItem(this,'🎓','Birrete')">
+          <div class="shop-item-emoji">🎓</div>
+          <div class="shop-item-name">Birrete</div>
+          <div class="shop-item-price owned">Equipado</div>
+        </div>
+        <div class="shop-item" onclick="buyItem(this,'🕶️','Lentes cool',200)">
+          <div class="shop-item-emoji">🕶️</div>
+          <div class="shop-item-name">Lentes cool</div>
+          <div class="shop-item-price">200 XP</div>
+        </div>
+        <div class="shop-item" onclick="buyItem(this,'🌟','Aura dorada',300)">
+          <div class="shop-item-emoji">🌟</div>
+          <div class="shop-item-name">Aura dorada</div>
+          <div class="shop-item-price">300 XP</div>
+        </div>
+        <div class="shop-item" onclick="buyItem(this,'🎀','Moño rosa',150)">
+          <div class="shop-item-emoji">🎀</div>
+          <div class="shop-item-name">Moño rosa</div>
+          <div class="shop-item-price">150 XP</div>
+        </div>
+        <div class="shop-item" onclick="buyItem(this,'🧣','Bufanda',100)">
+          <div class="shop-item-emoji">🧣</div>
+          <div class="shop-item-name">Bufanda</div>
+          <div class="shop-item-price">100 XP</div>
+        </div>
+        <div class="shop-item" onclick="buyItem(this,'👑','Corona real',500)">
+          <div class="shop-item-emoji">👑</div>
+          <div class="shop-item-name">Corona real</div>
+          <div class="shop-item-price">500 XP</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- XP TOAST -->
+<div class="xp-toast" id="xpToast">
+  <span>⚡</span>
+  <span id="toastText">+10 XP — ¡Lograste un logro!</span>
+</div>
+
+<script>
+let chatOpen = false;
+let activeTab = 'chat';
+let pet = { type: 'dog', name: 'Firu', emoji: '🐶', xp: 340, level: 2, xpToNext: 1000 };
+let petSelected = 'dog';
+let isTyping = false;
+let coins = 340;
+
+const petData = {
+  dog: { emoji: '🐶', name: 'Firu', moods: ['😊 Feliz','🐾 Listo para aprender','🐶 ¡Vamos!'] },
+  cat: { emoji: '🐱', name: 'Mishi', moods: ['😸 Curioso','🐱 Observando','✨ Pensativo'] }
+};
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+}
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById('chatPanel').classList.toggle('open', chatOpen);
+}
+
+function switchChatTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll('.chat-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.chat-view').forEach(v => v.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  document.getElementById('view-' + tab).classList.add('active');
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter') sendMessage();
+}
+
+async function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text || isTyping) return;
+  input.value = '';
+
+  appendMsg(text, 'user');
+  isTyping = true;
+  const typingId = appendTyping();
+  awardXP(10, '¡Pregunta a la IA!');
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: `Sos ${pet.name}, un asistente de campus virtual universitario con personalidad de ${pet.type === 'dog' ? 'perro leal y entusiasta' : 'gato curioso e inteligente'}. Ayudás a estudiantes con dudas académicas de forma amigable, clara y breve. Usás emojis con moderación. El campus es UNPSJB, materia Algorítmica y Programación II. Respondé siempre en español, de forma concisa (máx 3 párrafos).`,
+        messages: [{ role: 'user', content: text }]
+      })
+    });
+    const data = await res.json();
+    removeTyping(typingId);
+    const reply = data.content && data.content[0] ? data.content[0].text : 'Ups, no pude conectarme. Intentá de nuevo 🐾';
+    appendMsg(reply, 'bot');
+  } catch(e) {
+    removeTyping(typingId);
+    appendMsg('Parece que no tengo conexión ahora. ¡Probá en un momento! 🐾', 'bot');
+  }
+  isTyping = false;
+}
+
+function sendQuick(text) {
+  document.getElementById('chatInput').value = text;
+  sendMessage();
+}
+
+function appendMsg(text, from) {
+  const wrap = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg' + (from === 'user' ? ' user' : '');
+  const now = new Date().toLocaleTimeString('es-AR', {hour:'2-digit',minute:'2-digit'});
+  if (from === 'user') {
+    div.innerHTML = `<div class="msg-avatar user-av">JD</div><div><div class="msg-bubble">${text}</div><div class="msg-time">${now}</div></div>`;
+  } else {
+    div.innerHTML = `<div class="msg-avatar">${pet.emoji}</div><div><div class="msg-bubble">${text}</div><div class="msg-time">${now}</div></div>`;
+  }
+  wrap.appendChild(div);
+  wrap.scrollTop = wrap.scrollHeight;
+}
+
+function appendTyping() {
+  const wrap = document.getElementById('chatMessages');
+  const id = 'typing-' + Date.now();
+  const div = document.createElement('div');
+  div.className = 'msg';
+  div.id = id;
+  div.innerHTML = `<div class="msg-avatar">${pet.emoji}</div><div><div class="msg-bubble"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div></div>`;
+  wrap.appendChild(div);
+  wrap.scrollTop = wrap.scrollHeight;
+  return id;
+}
+
+function removeTyping(id) {
+  const el = document.getElementById(id);
+  if (el) el.remove();
+}
+
+function awardXP(amount, reason) {
+  pet.xp += amount;
+  coins += amount;
+  updateXPDisplay();
+  showToast('+' + amount + ' XP — ' + reason);
+  document.getElementById('shopCoins').textContent = pet.xp;
+}
+
+function updateXPDisplay() {
+  const pct = Math.min((pet.xp / pet.xpToNext) * 100, 100);
+  document.getElementById('xpBarFill').style.width = pct + '%';
+  document.getElementById('xpText').textContent = pet.xp + '/' + pet.xpToNext + ' XP';
+  document.getElementById('statXp').style.width = pct + '%';
+  document.getElementById('statXpVal').textContent = pet.xp;
+  if (pet.xp >= pet.xpToNext) {
+    pet.level++;
+    pet.xpToNext = pet.xpToNext + 500;
+    document.getElementById('headerLevel').textContent = pet.level;
+    document.getElementById('petLevelBadge').textContent = 'LVL ' + pet.level;
+    document.getElementById('btnXpBadge').textContent = 'Nv.' + pet.level;
+    showToast('¡SUBISTE AL NIVEL ' + pet.level + '! 🎉');
+  }
+}
+
+function showToast(text) {
+  const t = document.getElementById('xpToast');
+  document.getElementById('toastText').textContent = text;
+  t.style.display = 'flex';
+  setTimeout(() => { t.style.display = 'none'; }, 2500);
+}
+
+function handleEntrega() {
+  awardXP(50, '¡Entregaste una tarea!');
+}
+
+function selectPet(type) {
+  petSelected = type;
+  document.querySelectorAll('.pet-option').forEach(o => o.classList.remove('selected'));
+  document.getElementById('opt-' + type).classList.add('selected');
+}
+
+function confirmPet() {
+  pet.type = petSelected;
+  pet.emoji = petData[petSelected].emoji;
+  pet.name = petData[petSelected].name;
+  updatePetUI();
+  document.getElementById('petSelectScreen').style.display = 'none';
+  document.getElementById('petMainScreen').style.display = 'block';
+}
+
+function updatePetUI() {
+  document.getElementById('petEmoji').textContent = pet.emoji;
+  document.getElementById('headerPetEmoji').textContent = pet.emoji;
+  document.getElementById('btnPetEmoji').textContent = pet.emoji;
+  document.getElementById('headerName').textContent = pet.name + ' — Asistente IA';
+  const moods = petData[pet.type].moods;
+  document.getElementById('petMood').textContent = moods[Math.floor(Math.random() * moods.length)];
+}
+
+function showPetSelect() {
+  document.getElementById('petSelectScreen').style.display = 'block';
+  document.getElementById('petMainScreen').style.display = 'none';
+}
+
+function buyItem(el, emoji, name, cost) {
+  if (pet.xp < cost) { showToast('¡No tenés suficiente XP!'); return; }
+  pet.xp -= cost;
+  coins -= cost;
+  document.getElementById('shopCoins').textContent = pet.xp;
+  el.querySelector('.shop-item-price').textContent = 'Comprado';
+  el.querySelector('.shop-item-price').className = 'shop-item-price owned';
+  el.onclick = () => equipItem(el, emoji, name);
+  showToast('¡Compraste ' + name + '! Equipalo cuando quieras.');
+}
+
+function equipItem(el, emoji, name) {
+  document.querySelectorAll('.shop-item').forEach(i => i.classList.remove('equipped'));
+  el.classList.add('equipped');
+  const priceEl = el.querySelector('.shop-item-price');
+  priceEl.textContent = 'Equipado';
+  priceEl.className = 'shop-item-price owned';
+  showToast('¡' + name + ' equipado en ' + pet.name + '!');
+}
+</script>
